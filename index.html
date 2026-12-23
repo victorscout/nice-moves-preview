@@ -941,6 +941,16 @@ nav.main.open{overscroll-behavior:contain}
 @media (hover:hover){ .combo-list li:hover{background:var(--canvas-2)} }
 @media (prefers-reduced-motion:reduce){ .combo-list li{transition:none} }
 
+/* ---- crew photos ------------------------------------------------------ */
+/* 3:2 because the supplied photos are 3:2 and carry the logo at their edges:
+   on the sleeve and on the box. A square crop cuts both off. */
+.crew-shot{margin:0 0 16px;border-radius:5px;overflow:hidden;background:var(--canvas-2);box-shadow:var(--lift)}
+.crew-shot img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;
+  outline:1px solid oklch(0 0 0 / 0.1);outline-offset:-1px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .crew-shot img{outline-color:oklch(1 0 0 / 0.1)}}
+:root[data-theme="dark"] .crew-shot img{outline-color:oklch(1 0 0 / 0.1)}
+.crew{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 [hidden]{display:none !important}
 </style>
@@ -1236,12 +1246,12 @@ nav.main.open{overscroll-behavior:contain}
 
 <section style="background:var(--canvas-2)">
   <div class="wrap">
-    <div class="sec-intro"><h2>Who turns up at your door</h2><p>You are letting strangers carry everything you own. You should know their names before they arrive, not on the day.</p></div>
+    <div class="sec-intro"><h2>Who turns up at your door</h2><p>The same small crew packs, carries and drives. Nothing on your move is handed to a subcontractor, and nobody you meet on the day is a stranger to the job.</p></div>
     <div class="crew">
-      <div class="crew-card"><div class="slot"><span>Photograph to take: head and shoulders, outdoors, daylight, no backdrop</span></div><h3><span class="blank">&nbsp;</span><span class="vh">Name to be added</span></h3><p class="role">Owner, and on most jobs</p><p>Started the company with his family. Answers the number at the top of this page, including at night.</p></div>
-      <div class="crew-card"><div class="slot"><span>Photograph to take: same light, same framing, same distance</span></div><h3><span class="blank">&nbsp;</span><span class="vh">Name to be added</span></h3><p class="role">Crew lead</p><p>Runs the walkthrough and writes the inventory. The person to tell about the glass cabinet.</p></div>
-      <div class="crew-card"><div class="slot"><span>Photograph to take: same light, same framing, same distance</span></div><h3><span class="blank">&nbsp;</span><span class="vh">Name to be added</span></h3><p class="role">Mover and driver</p><p>Takes the heavy end of the piano and the awkward end of the staircase.</p></div>
-      <div class="crew-card"><figure style="margin:0 0 16px;border-radius:4px;overflow:hidden;box-shadow:var(--lift)"><img src="img/truck-livery.jpg" width="1000" height="880" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover" alt="The Nice Moves Michigan truck with its ramp down and the rear door open on a residential street."></figure><h3>The truck</h3><p class="role">Where your things ride</p><p>Walled in wood, padded, with strap rails at three heights. You are welcome to look inside before we load.</p></div>
+      <div class="crew-card"><figure class="crew-shot"><img src="img/crew-packing.jpg" width="1248" height="832" loading="lazy" decoding="async" alt="A Nice Moves mover in work gloves wrapping a stack of plates in packing paper at a kitchen counter, next to a branded moving box"></figure><h3>Packing</h3><p class="role">Paper, pads and boxes, brought by us</p><p>Plates are wrapped one at a time and every box is labeled by room before it is taped shut, so unpacking starts in the right place.</p></div>
+      <div class="crew-card"><figure class="crew-shot"><img src="img/crew-carry.jpg" width="1248" height="832" loading="lazy" decoding="async" alt="Two Nice Moves movers carrying a sofa wrapped in blue moving pads and strapped, out through the front door of a brick house"></figure><h3>The carry</h3><p class="role">Two people on anything awkward</p><p>Pads and straps go on inside the room, before a piece goes near a doorframe. Your walls and railings get the same care as the sofa.</p></div>
+      <div class="crew-card"><figure class="crew-shot"><img src="img/crew-kitchen.jpg" width="1248" height="832" loading="lazy" decoding="async" alt="A mover in a Nice Moves shirt wrapping plates in paper before they go into a box in a kitchen"></figure><h3>The kitchen</h3><p class="role">Where most breakage happens</p><p>It takes longest and breaks most, so it gets heavier boxes, double paper on glass, and the same hands from first cupboard to last.</p></div>
+      <div class="crew-card"><figure class="crew-shot"><img src="img/truck-livery.jpg" width="1000" height="852" loading="lazy" decoding="async" alt="The Nice Moves Michigan truck with its ramp down and the rear door open on a residential street."></figure><h3>The truck</h3><p class="role">Where your things ride</p><p>Walled in wood, padded, with strap rails at three heights. You are welcome to look inside before we load.</p></div>
     </div>
   </div>
 </section>
